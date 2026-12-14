@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Other Self — 2D Puzzle Adventure</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud" aria-label="Game status">
+      <div class="hud-group">
+        <span class="game-title">MY OTHER SELF</span>
+        <span id="level-label" class="pill">Chapter 1 — The Awakening</span>
+      </div>
+
+      <div class="hud-group">
+        <span id="focus-badge" class="pill focus-human" aria-live="polite">Focus: Human</span>
+        <span id="switch-status" class="pill">Switches: 0 / 2</span>
+        <span id="memory-status" class="pill">Memories: 0 / 3</span>
+      </div>
+
+      <div class="hud-group">
+        <button id="btn-restart" type="button" class="hud-btn" title="Restart puzzle (R)">Restart</button>
+        <button id="btn-mute" type="button" class="hud-btn" title="Toggle sound (M)">Sound: On</button>
+        <button id="btn-pause" type="button" class="hud-btn" title="Pause menu (Esc)">Menu</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="game-canvas" width="960" height="540" aria-label="My Other Self game canvas"></canvas>
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+        <div class="modal-card">
+          <p class="eyebrow" id="overlay-eyebrow">2D Cooperative Puzzle Adventure</p>
+          <h1 id="overlay-title">My Other Self</h1>
+          <p id="overlay-body" class="modal-body">
+            "You are never alone, even when nobody is there."<br />
+            Guide both the <strong>Human</strong> and their living <strong>Shadow</strong> to unlock the exit together.
+          </p>
+
+          <div id="journal-list" class="journal-list" hidden></div>
+
+          <div class="controls-grid" id="controls-help">
+            <div><kbd>A</kbd> <kbd>D</kbd> + <kbd>Space</kbd> <span>Human move &amp; jump</span></div>
+            <div><kbd>&larr;</kbd> <kbd>&rarr;</kbd> + <kbd>&uarr;</kbd> <span>Shadow move &amp; jump</span></div>
+            <div><kbd>Tab</kbd> <span>Switch focus</span></div>
+            <div><kbd>E</kbd> <span>Use lamp / interact</span></div>
+            <div><kbd>R</kbd> <span>Restart level</span></div>
+            <div><kbd>Esc</kbd> <span>Pause / Menu</span></div>
+          </div>
+
+          <div class="modal-actions" id="modal-actions">
+            <button id="btn-primary" type="button" class="btn-primary">Begin Journey</button>
+            <button id="btn-secondary" type="button" class="btn-secondary" hidden>Restart Level</button>
+          </div>
+
+          <nav class="level-select" id="level-select" aria-label="Chapter select">
+            <button type="button" data-level="0">Ch. 1</button>
+            <button type="button" data-level="1">Ch. 2</button>
+            <button type="button" data-level="2">Ch. 3</button>
+          </nav>
+        </div>
+      </div>
+    </main>
+
+    <footer class="controls-bar">
+      <span><strong>Human:</strong> <kbd>A</kbd><kbd>D</kbd> + <kbd>Space</kbd></span>
+      <span><strong>Shadow:</strong> <kbd>&larr;</kbd><kbd>&rarr;</kbd> + <kbd>&uarr;</kbd></span>
+      <span><strong>Interact:</strong> <kbd>E</kbd></span>
+      <span><strong>Focus:</strong> <kbd>Tab</kbd></span>
+      <span><strong>Restart:</strong> <kbd>R</kbd></span>
+      <span id="hint-text" class="hint-text"></span>
+    </footer>
+  </div>
+
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/levels.js"></script>
+  <script defer src="src/engine.js"></script>
+  <script defer src="src/renderer.js"></script>
+  <script defer src="src/main.js"></script>
+</body>
+</html>
